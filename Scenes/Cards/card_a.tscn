@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://drltw28urty5l"]
 
-[ext_resource type="Script" uid="uid://dnm0xwtfuw6tk" path="res://Scenes/Cards/card_a.gd" id="1_bq3js"]
+[ext_resource type="Script" uid="uid://dnm0xwtfuw6tk" path="res://Scripts/Cards/card_a.gd" id="1_bq3js"]
 [ext_resource type="PackedScene" uid="uid://d10wij3p6q6w3" path="res://Scenes/UI/UI_white_box.tscn" id="2_5x71q"]
 
-[node name="Card10" type="Node2D" unique_id=1952870591]
+[node name="CardA" type="Node2D" unique_id=1952870591]
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_bq3js")
 
