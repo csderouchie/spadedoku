@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cylsh2wy0jt04" path="res://Scenes/Cards/card_09.tscn" id="8_wxwew"]
 [ext_resource type="PackedScene" uid="uid://b6jmq24fp0xgp" path="res://Scenes/Cards/card_10.tscn" id="9_acvyw"]
 [ext_resource type="PackedScene" uid="uid://bpiqwifwufayx" path="res://Scenes/Cards/card_j.tscn" id="9_raj38"]
+[ext_resource type="PackedScene" uid="uid://bncwirs6s62yb" path="res://Scenes/Cards/card_q.tscn" id="10_8e0uq"]
 [ext_resource type="PackedScene" uid="uid://cdqcbtaxyiysl" path="res://Scenes/UI/UI_highlight.tscn" id="13_3cx6b"]
 [ext_resource type="PackedScene" uid="uid://cqg7wqovcit2s" path="res://Scenes/UI/UI_highlight_red.tscn" id="15_acvyw"]
 [ext_resource type="PackedScene" uid="uid://bxs6l8pndpyph" path="res://Scenes/UI/UI_indicator_tile.tscn" id="16_alh3a"]
@@ -64,6 +65,10 @@ scenes/1/scene = ExtResource("8_lbihj")
 resource_name = "card_j"
 scenes/1/scene = ExtResource("9_raj38")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_356ba"]
+resource_name = "card_q"
+scenes/1/scene = ExtResource("10_8e0uq")
+
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_3cx6b"]
 resource_name = "card_2"
 scenes/2/scene = ExtResource("1_iukft")
@@ -110,6 +115,7 @@ sources/9 = SubResource("TileSetScenesCollectionSource_tfod6")
 sources/10 = SubResource("TileSetScenesCollectionSource_3so38")
 sources/11 = SubResource("TileSetScenesCollectionSource_i0vto")
 sources/12 = SubResource("TileSetScenesCollectionSource_3jf1l")
+sources/13 = SubResource("TileSetScenesCollectionSource_356ba")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rajel"]
 scenes/1/scene = ExtResource("13_3cx6b")

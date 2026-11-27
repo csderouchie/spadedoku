@@ -8,6 +8,7 @@ var hand_coords = _get_hand_coords()
 var base_board_coords : Array
 var board_coords : Array
 var board_card_coords = []
+var queen_tiles : Array[Vector2i]
 signal game_won
 
 func _ready():
@@ -49,17 +50,35 @@ func get_card_at(tile_pos : Vector2i): # Returns card node at passed position
 		if tile_pos == card_layer.local_to_map(node.position):
 			return node
 
-func place_card(tile_pos : Vector2):
-		var selected_tile = card_layer.get_cell_source_id(selection)
-		var alt_tile = get_alt_tile(selected_tile)
-		# Move selected tile
-		card_layer.erase_cell(selection)
-		card_layer.set_cell(tile_pos, selected_tile, Vector2i.ZERO, alt_tile)
-		selection = Vector2i(-10,-10)
-				
-		#Maintain game state
-		update_indicator_tiles()
-		check_game_won()
+func place_card(tile_pos : Vector2i):
+	var selected_tile = card_layer.get_cell_source_id(selection)
+	var alt_tile = get_alt_tile(selected_tile)
+	
+	var card = get_card_at(selection)
+	if card.card_name == "Q":
+		if card.surrounding_tiles.is_empty() == false:
+			remove_queen(card)
+	
+	# Move selected tile
+	card_layer.erase_cell(selection)
+	card_layer.set_cell(tile_pos, selected_tile, Vector2i.ZERO, alt_tile)
+
+	card_layer.update_internals()
+	var placed_card = get_card_at(tile_pos)
+	if placed_card.card_name == "Q" and board_coords.has(tile_pos):
+		place_queen(tile_pos)
+		
+	if queen_tiles.has(tile_pos):
+		for tile in queen_tiles:
+			if tile_pos == tile:
+				placed_card.value -= 1
+		
+	placed_card.update_display()
+	selection = Vector2i(-10,-10)
+
+	#Maintain game state
+	update_indicator_tiles()
+	check_game_won()
 
 func get_level_data(level_num : int):
 	return Level.levels[str(level_num)]
@@ -160,6 +179,42 @@ func sum_watched_tiles(watched_tiles : Array) -> int:
 		jack_count -= 1
 	return sum
 
+func place_queen(queen_tile : Vector2i):
+	card_layer.update_internals()
+	var queen = get_card_at(queen_tile)
+	queen.surrounding_tiles = get_surrounding_tiles(queen_tile)
+	for tile in queen.surrounding_tiles:
+		queen_tiles.append(tile)
+		var card = get_card_at(tile)
+		if card != null:
+			card.value -= 1
+			card.update_display()
+
+func remove_queen(queen):
+	for tile in queen.surrounding_tiles:
+		var card = get_card_at(tile)
+		queen_tiles.erase(tile)
+		if card != null:
+			card.increment_value()
+			card.update_display()
+
+func get_queen_adjacent_tiles():
+	queen_tiles = []
+	for card in card_layer.get_children():
+		if card.card_name == "Q" and card_layer.local_to_map(card.position) in board_coords:
+			queen_tiles.append(card.surrounding_tiles)
+	
+func get_surrounding_tiles(current_tile : Vector2i):
+	var surrounding_tiles = []
+	var target_tile
+	for y in 3:
+		for x in 3:
+			target_tile = current_tile + Vector2i(x - 1, y - 1)
+			if current_tile == target_tile:
+				continue
+			surrounding_tiles.append(target_tile)
+	return surrounding_tiles
+
 func check_game_won():
 	await get_tree().create_timer(0.01).timeout
 	for indicator in indicator_layer.get_children():
@@ -176,6 +231,7 @@ func reset_board():
 	card_layer.clear()
 	indicator_layer.clear()
 	board_card_coords = []
+	queen_tiles = []
 
 # Active game tiles array builders
 func _get_hand_coords() -> Array:

@@ -1,6 +1,7 @@
 extends Card
 
 func _ready():
-	value = 11
+	base_value = 11
+	value = base_value
 	card_name = "A"
 	set_display()
