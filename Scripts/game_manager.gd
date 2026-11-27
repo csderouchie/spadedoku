@@ -139,10 +139,16 @@ func update_indicator_tiles():
 func sum_watched_tiles(watched_tiles : Array) -> int:
 	card_layer.update_internals()
 	var sum := 0
+	var ace_count := 0
 	for tile in watched_tiles:
 		var card = get_card_at(tile)
 		if card != null:
+			if card.card_name == "A":
+				ace_count += 1
 			sum += card.value
+	while sum > 21 and ace_count > 0: # recalculate aces
+		sum -= 10
+		ace_count -= 1
 	return sum
 
 func check_game_won():
