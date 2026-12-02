@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://ccoggkdudply2"]
+
+[ext_resource type="Script" uid="uid://dc4lasgkqfowl" path="res://Scripts/tutorial.gd" id="1_uet07"]
+
+[node name="Level00" type="Node2D" unique_id=1596298042]
+script = ExtResource("1_uet07")
+
+[node name="0" type="Control" parent="." unique_id=2050921136]
+custom_minimum_size = Vector2(500, 300)
+custom_maximum_size = Vector2(500, 300)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 500.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="0" unique_id=759586087]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = 100.0
+offset_right = -200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2789908, 0.27899083, 0.27899083, 1)
+
+[node name="Label" type="Label" parent="0/ColorRect" unique_id=1562775700]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9717755, 0.97177535, 0.97177535, 1)
+theme_override_font_sizes/font_size = 32
+text = "The numbers on the side of the board indicate the sum the numbers in a column or row
+(Click to continue)"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="1" type="Control" parent="." unique_id=1478683438]
+visible = false
+custom_minimum_size = Vector2(500, 300)
+custom_maximum_size = Vector2(500, 300)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 500.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="1" unique_id=1885097999]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = 100.0
+offset_right = -200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2789908, 0.27899083, 0.27899083, 1)
+
+[node name="Label" type="Label" parent="1/ColorRect" unique_id=1312885759]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9717755, 0.97177535, 0.97177535, 1)
+theme_override_font_sizes/font_size = 32
+text = "The objective of the game is for each row and column to equal 21"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="2" type="Control" parent="." unique_id=1221430927]
+visible = false
+custom_minimum_size = Vector2(500, 300)
+custom_maximum_size = Vector2(500, 300)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_right = 500.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="2" unique_id=1244335829]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = 100.0
+offset_right = -200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2789908, 0.27899083, 0.27899083, 1)
+
+[node name="Label" type="Label" parent="2/ColorRect" unique_id=38049858]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9717755, 0.97177535, 0.97177535, 1)
+theme_override_font_sizes/font_size = 32
+text = "Drag tiles from the bottom to solve the puzzle"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

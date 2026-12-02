@@ -5,6 +5,7 @@ extends Node2D
 @onready var select_level: Control = $Menus/SelectLevel
 @onready var hud: Control = $Menus/Hud
 @onready var settings: Control = $Menus/Settings
+@onready var tutorial: Node = $Tutorial
 var next_level := 0
 var current_level = null
 
@@ -38,6 +39,16 @@ func load_level(num : int):
 	game_manager.load_level(num)
 	hud.start_timer()
 	hud.set_level_label(num)
+	load_tutorial(num)
+
+func load_tutorial(level_num : int):
+	var tutorial_scene
+	if level_num == 0:
+		tutorial_scene = preload("res://Scenes/Tutorials/Level0.tscn").instantiate()
+		tutorial.add_child(tutorial_scene)
+		game_manager.game_active = false
+	else:
+		game_manager.game_active = true
 
 func _on_hud_restart() -> void:
 	game_manager.load_level(current_level)
@@ -73,3 +84,9 @@ func _on_game_summary_next_level() -> void:
 func _on_game_summary_select_level() -> void:
 	game_summary.visible = false
 	select_level.visible = true
+
+func _on_game_manager_click() -> void:
+	await get_tree().create_timer(0.1).timeout
+	if tutorial.get_child(0).show_next():
+		game_manager.game_active = true
+		tutorial.get_child(0).queue_free()

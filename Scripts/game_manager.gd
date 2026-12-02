@@ -10,7 +10,9 @@ var board_coords : Array
 var board_card_coords = []
 var queen_tiles : Array[Vector2i]
 var king_tiles := {}
+var game_active : bool
 signal game_won
+signal click
 
 func _ready():
 	base_board_coords = _get_board_coords()
@@ -18,7 +20,10 @@ func _ready():
 func _input(event: InputEvent) -> void:
 	var tile_pos = card_layer.local_to_map(get_global_mouse_position())
 	if event.is_action_pressed("Select"):
-		process_select_click(tile_pos)
+		if game_active:
+			process_select_click(tile_pos)
+		else:
+			click.emit()
 	elif event.is_action_released("Select"):
 		process_select_release(tile_pos)
 		
