@@ -183,17 +183,37 @@ func set_gray_tiles():
 
 func place_indicator_tiles():
 	var prev_coords := Vector2i(-99, -99)
-	var last_coord = board_coords[len(board_coords) - 1]
+	var prev_prev_coords := Vector2i(-99, -99)
+	var final_coord = board_coords[len(board_coords) - 1]
+	var x_indicators = {
+		"-5": [],
+		"-4": [],
+		"-3": [],
+		"-2": [],
+		"-1": []
+	}
 	for coord in board_coords:
-		if prev_coords.x == -99:
+		if prev_coords.x == -99 or prev_prev_coords.x == -99:
 			pass
-		elif coord == last_coord:
-			indicator_layer.set_cell(Vector2i(coord.x, coord.y + 1), 0, Vector2i.ZERO, 1)
-		elif prev_coords.x != coord.x:
+		elif coord.x != prev_coords.x and prev_coords.y == prev_prev_coords.y + 1:
 			indicator_layer.set_cell(Vector2i(prev_coords.x, prev_coords.y + 1), 0, Vector2i.ZERO, 1)
-		if coord.x == last_coord.x:
+		elif coord == final_coord:
+			indicator_layer.set_cell(Vector2i(coord.x, coord.y + 1), 0, Vector2i.ZERO, 1)
+		#if coord.x == final_coord.x:
 			indicator_layer.set_cell(Vector2i(coord.x + 1, coord.y), 0, Vector2i.ZERO, 1)
+		prev_prev_coords = prev_coords
 		prev_coords = coord
+		x_indicators[str(coord.y)].append(coord)
+		
+	for array in x_indicators:
+		var x_set = x_indicators[array]
+		if len(x_set) < 2:
+			continue
+		else:
+			if x_set[len(x_set) -1].x == x_set[len(x_set) - 2].x + 1:
+				indicator_layer.set_cell(Vector2i(x_set[len(x_set) - 1].x + 1, x_set[len(x_set) - 1].y), 0, Vector2i.ZERO, 1)
+			
+		
 	set_indicator_watched_tiles()
 	update_indicator_tiles()
 
@@ -201,9 +221,17 @@ func set_indicator_watched_tiles():
 	indicator_layer.update_internals()
 	for indicator in indicator_layer.get_children():
 		var indicator_pos = indicator_layer.local_to_map(indicator.global_position)
+		var seen_x = []
+		var seen_y = []
 		for tile in board_coords:
-			if tile.x == indicator_pos.x || tile.y == indicator_pos.y:
-				indicator.watched_tiles.append(tile)
+			if tile.x == indicator_pos.x:
+				seen_x.append(tile)
+			if tile.y == indicator_pos.y:
+				seen_y.append(tile)
+		if len(seen_x) > len(seen_y):
+			indicator.watched_tiles.assign(seen_x)
+		else:
+			indicator.watched_tiles.assign(seen_y)
 
 func update_indicator_tiles():
 	await get_tree().create_timer(0.01).timeout
