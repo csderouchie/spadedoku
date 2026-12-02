@@ -9,6 +9,7 @@ var base_board_coords : Array
 var board_coords : Array
 var board_card_coords = []
 var queen_tiles : Array[Vector2i]
+var king_tiles := {}
 signal game_won
 
 func _ready():
@@ -24,26 +25,45 @@ func _input(event: InputEvent) -> void:
 func process_select_click(tile_pos : Vector2i): # Card selection and movement logic
 	#print(tile_pos) # debug 
 	highlight.clear()
+	var selected_card = get_card_at(selection)
 	if tile_pos in hand_coords or tile_pos in board_coords:
 		if tile_pos not in board_card_coords:
 			if selection != Vector2i(-10,-10) and card_layer.get_cell_source_id(tile_pos) == -1:
-				place_card(tile_pos)
+				if selected_card.card_name != "K":
+					place_card(tile_pos)
+				else:
+					place_king(tile_pos)
 			elif card_layer.get_cell_source_id(tile_pos) != -1:
 				selection = tile_pos
 				highlight.set_cell(selection, 0, Vector2i.ZERO, 1)
+		elif selected_card != null:
+			if selected_card.card_name == "K": # King placement logic
+				place_king(tile_pos)
+			else:
+				invalid_selection(tile_pos)
 		else:
-			selection = Vector2i(-10,-10)
-			highlight.set_cell(tile_pos, 1, Vector2i.ZERO, 1)
-			await get_tree().create_timer(0.25).timeout
-			highlight.erase_cell(tile_pos)
+			invalid_selection(tile_pos)
 	else:
 		selection = Vector2i(-10,-10)
 
 func process_select_release(tile_pos):
+	var selected_card = get_card_at(selection)
 	if tile_pos in hand_coords or tile_pos in board_coords and tile_pos != selection:
+		if selection != Vector2i(-10,-10) and card_layer.get_cell_source_id(tile_pos) == -1 and selected_card.card_name == "K":
+			place_king(tile_pos)
 		if selection != Vector2i(-10,-10) and card_layer.get_cell_source_id(tile_pos) == -1:
 			place_card(tile_pos)
 			highlight.clear()
+		elif selected_card != null and tile_pos != selection:
+			if selected_card.card_name == "K": # King placement logic
+				place_king(tile_pos)
+				highlight.clear()
+
+func invalid_selection(tile_pos):
+	selection = Vector2i(-10,-10)
+	highlight.set_cell(tile_pos, 1, Vector2i.ZERO, 1)
+	await get_tree().create_timer(0.25).timeout
+	highlight.erase_cell(tile_pos)
 
 func get_card_at(tile_pos : Vector2i): # Returns card node at passed position
 	for node in card_layer.get_children():
@@ -53,8 +73,12 @@ func get_card_at(tile_pos : Vector2i): # Returns card node at passed position
 func place_card(tile_pos : Vector2i):
 	var selected_tile = card_layer.get_cell_source_id(selection)
 	var alt_tile = get_alt_tile(selected_tile)
-	
 	var card = get_card_at(selection)
+	if card == null:
+		return
+	
+	check_king_replaced_tiles(tile_pos)
+	
 	if card.card_name == "Q":
 		if card.surrounding_tiles.is_empty() == false:
 			remove_queen(card)
@@ -72,13 +96,45 @@ func place_card(tile_pos : Vector2i):
 		for tile in queen_tiles:
 			if tile_pos == tile:
 				placed_card.value -= 1
-		
+			
 	placed_card.update_display()
-	selection = Vector2i(-10,-10)
-
 	#Maintain game state
 	update_indicator_tiles()
 	check_game_won()
+	selection = Vector2i(-10,-10)
+
+func place_king(tile_pos : Vector2i):
+	if tile_pos in board_card_coords: #place on gray tile
+		var replaced_card = card_layer.get_cell_source_id(tile_pos)
+		background.set_cell(tile_pos, 1, Vector2i.ZERO, 1)
+		board_card_coords.erase(tile_pos)
+		king_tiles.erase(str(selection))
+		place_card(tile_pos)
+		await get_tree().create_timer(0.01).timeout
+		king_tiles[str(tile_pos)] = add_to_hand(replaced_card)
+	elif king_tiles.has(str(selection)): #move gray tile back
+		var selection_tile = selection
+		place_card(tile_pos) #place king
+		tile_pos = selection_tile
+		selection = Vector2i(king_tiles[str(tile_pos)])
+		place_card(tile_pos) #place board card
+		background.set_cell(tile_pos, 3, Vector2i.ZERO, 1)
+		board_card_coords.append(tile_pos)
+		king_tiles.erase(str(tile_pos))
+		get_card_at(tile_pos).update_display()
+	else:
+		place_card(tile_pos)
+
+func add_to_hand(added_card : int):
+	for tile in hand_coords:
+		if get_card_at(tile) == null:
+			card_layer.set_cell(tile, added_card, Vector2i.ZERO, 1)
+			return tile
+
+func check_king_replaced_tiles(tile_pos):
+	for i in king_tiles:
+		if king_tiles[i] == selection:
+			king_tiles[i] = tile_pos
 
 func get_level_data(level_num : int):
 	return Level.levels[str(level_num)]
