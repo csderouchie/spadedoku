@@ -158,6 +158,8 @@ func load_board(board_tiles : Array):
 		if board_tiles[i] == 1:
 			background.set_cell(base_board_coords[i], 1, Vector2i.ZERO, 1)
 			board_coords.append(base_board_coords[i])
+		elif board_tiles[i] == 2:
+			background.set_cell(base_board_coords[i], 4, Vector2i.ZERO, 1)
 		else:
 			background.set_cell(base_board_coords[i], 0, Vector2i.ZERO, 1)
 
@@ -315,6 +317,7 @@ func check_game_won():
 
 func resolve_game_won():
 	game_won.emit()
+	game_active = false
 
 func reset_board():
 	card_layer.clear()

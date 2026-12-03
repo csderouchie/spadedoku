@@ -87,6 +87,7 @@ func _on_game_summary_select_level() -> void:
 
 func _on_game_manager_click() -> void:
 	await get_tree().create_timer(0.1).timeout
-	if tutorial.get_child(0).show_next():
-		game_manager.game_active = true
-		tutorial.get_child(0).queue_free()
+	if len(tutorial.get_children()) > 0:
+		if tutorial.get_child(0).show_next():
+			game_manager.game_active = true
+			tutorial.get_child(0).queue_free()
