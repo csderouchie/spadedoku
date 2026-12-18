@@ -1,0 +1,226 @@
+[gd_scene format=4 uid="uid://cuhe4hwpltfqf"]
+
+[ext_resource type="Script" uid="uid://fnft2dbfk4l3" path="res://Scripts/game_manager.gd" id="1_3so38"]
+[ext_resource type="Script" uid="uid://d0aoqggs4ybrq" path="res://Scripts/game.gd" id="1_4q8tf"]
+[ext_resource type="PackedScene" uid="uid://d10wij3p6q6w3" path="res://Scenes/UI/UI_white_box.tscn" id="1_gl6un"]
+[ext_resource type="PackedScene" uid="uid://iiiy0dd0t1ng" path="res://Scenes/Cards/card_02.tscn" id="1_iukft"]
+[ext_resource type="PackedScene" uid="uid://dtctxlm7xn1md" path="res://Scenes/Cards/card_03.tscn" id="2_gl6un"]
+[ext_resource type="PackedScene" uid="uid://dnldndwsaadpm" path="res://Scenes/UI/UI_white_box_outlined.tscn" id="2_j5yw3"]
+[ext_resource type="PackedScene" uid="uid://yeurnunrpb83" path="res://Scenes/Cards/card_04.tscn" id="3_bf53h"]
+[ext_resource type="PackedScene" uid="uid://gpw8oudpvwt5" path="res://Scenes/Cards/card_05.tscn" id="4_71axn"]
+[ext_resource type="PackedScene" uid="uid://dto6ish2vy8bf" path="res://Scenes/Cards/card_06.tscn" id="5_dahhg"]
+[ext_resource type="PackedScene" uid="uid://ctoy4f48ipv1t" path="res://Scenes/UI/UI_gray_box_outlined.tscn" id="5_wxwew"]
+[ext_resource type="PackedScene" uid="uid://bfwnymyi5nqqe" path="res://Scenes/Cards/card_07.tscn" id="6_3so38"]
+[ext_resource type="PackedScene" uid="uid://b8vjoytt667v7" path="res://Scenes/Cards/card_08.tscn" id="7_3cx6b"]
+[ext_resource type="PackedScene" uid="uid://bgsblvyknkm4c" path="res://Scenes/UI/UI_black_box.tscn" id="7_3jf1l"]
+[ext_resource type="PackedScene" uid="uid://drltw28urty5l" path="res://Scenes/Cards/card_a.tscn" id="8_lbihj"]
+[ext_resource type="PackedScene" uid="uid://cylsh2wy0jt04" path="res://Scenes/Cards/card_09.tscn" id="8_wxwew"]
+[ext_resource type="PackedScene" uid="uid://b6jmq24fp0xgp" path="res://Scenes/Cards/card_10.tscn" id="9_acvyw"]
+[ext_resource type="PackedScene" uid="uid://bpiqwifwufayx" path="res://Scenes/Cards/card_j.tscn" id="9_raj38"]
+[ext_resource type="PackedScene" uid="uid://bncwirs6s62yb" path="res://Scenes/Cards/card_q.tscn" id="10_8e0uq"]
+[ext_resource type="PackedScene" uid="uid://bvguo80frw53n" path="res://Scenes/Cards/card_k.tscn" id="11_i0vto"]
+[ext_resource type="PackedScene" uid="uid://cdqcbtaxyiysl" path="res://Scenes/UI/UI_highlight.tscn" id="13_3cx6b"]
+[ext_resource type="PackedScene" uid="uid://cqg7wqovcit2s" path="res://Scenes/UI/UI_highlight_red.tscn" id="15_acvyw"]
+[ext_resource type="PackedScene" uid="uid://bxs6l8pndpyph" path="res://Scenes/UI/UI_indicator_tile.tscn" id="16_alh3a"]
+[ext_resource type="PackedScene" uid="uid://cxgywyj0yg4me" path="res://Scenes/Menus/game_summary.tscn" id="18_x3xnh"]
+[ext_resource type="PackedScene" uid="uid://bwrakdffg7twp" path="res://Scenes/Menus/main_menu.tscn" id="19_8r6kd"]
+[ext_resource type="PackedScene" uid="uid://cl1dyb21jeapt" path="res://Scenes/Menus/select_level.tscn" id="20_tfod6"]
+[ext_resource type="PackedScene" uid="uid://dpi8fo4bt5aoy" path="res://Scenes/Menus/HUD.tscn" id="21_rajel"]
+[ext_resource type="PackedScene" uid="uid://bx02xrg3qg78d" path="res://Scenes/Menus/settings.tscn" id="22_vvhu1"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_kldst"]
+resource_name = "white"
+scenes/1/scene = ExtResource("1_gl6un")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_b2bpf"]
+resource_name = "box_white"
+scenes/1/scene = ExtResource("2_j5yw3")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_vvhu1"]
+resource_name = "debug"
+scenes/1/scene = ExtResource("13_3cx6b")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_lbihj"]
+resource_name = "box_gray"
+scenes/1/scene = ExtResource("5_wxwew")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_iyesh"]
+resource_name = "box_black"
+scenes/1/scene = ExtResource("7_3jf1l")
+
+[sub_resource type="TileSet" id="TileSet_cg2ps"]
+tile_size = Vector2i(100, 100)
+sources/0 = SubResource("TileSetScenesCollectionSource_kldst")
+sources/1 = SubResource("TileSetScenesCollectionSource_b2bpf")
+sources/2 = SubResource("TileSetScenesCollectionSource_vvhu1")
+sources/3 = SubResource("TileSetScenesCollectionSource_lbihj")
+sources/4 = SubResource("TileSetScenesCollectionSource_iyesh")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_dahhg"]
+resource_name = "void"
+scenes/1/scene = ExtResource("1_gl6un")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_3so38"]
+resource_name = "card_10"
+scenes/1/scene = ExtResource("9_acvyw")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_i0vto"]
+resource_name = "card_a"
+scenes/1/scene = ExtResource("8_lbihj")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_3jf1l"]
+resource_name = "card_j"
+scenes/1/scene = ExtResource("9_raj38")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_356ba"]
+resource_name = "card_q"
+scenes/1/scene = ExtResource("10_8e0uq")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_i4lct"]
+resource_name = "card_k"
+scenes/1/scene = ExtResource("11_i0vto")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_3cx6b"]
+resource_name = "card_2"
+scenes/2/scene = ExtResource("1_iukft")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wxwew"]
+resource_name = "card_3"
+scenes/1/scene = ExtResource("2_gl6un")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_acvyw"]
+resource_name = "card_4"
+scenes/1/scene = ExtResource("3_bf53h")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_alh3a"]
+resource_name = "card_5"
+scenes/1/scene = ExtResource("4_71axn")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4q8tf"]
+resource_name = "card_6"
+scenes/1/scene = ExtResource("5_dahhg")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_x3xnh"]
+resource_name = "card_7"
+scenes/1/scene = ExtResource("6_3so38")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8r6kd"]
+resource_name = "card_8"
+scenes/1/scene = ExtResource("7_3cx6b")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_tfod6"]
+resource_name = "card_9"
+scenes/1/scene = ExtResource("8_wxwew")
+
+[sub_resource type="TileSet" id="TileSet_rajel"]
+tile_size = Vector2i(100, 100)
+sources/2 = SubResource("TileSetScenesCollectionSource_3cx6b")
+sources/0 = SubResource("TileSetScenesCollectionSource_dahhg")
+sources/3 = SubResource("TileSetScenesCollectionSource_wxwew")
+sources/4 = SubResource("TileSetScenesCollectionSource_acvyw")
+sources/5 = SubResource("TileSetScenesCollectionSource_alh3a")
+sources/6 = SubResource("TileSetScenesCollectionSource_4q8tf")
+sources/7 = SubResource("TileSetScenesCollectionSource_x3xnh")
+sources/8 = SubResource("TileSetScenesCollectionSource_8r6kd")
+sources/9 = SubResource("TileSetScenesCollectionSource_tfod6")
+sources/10 = SubResource("TileSetScenesCollectionSource_3so38")
+sources/11 = SubResource("TileSetScenesCollectionSource_i0vto")
+sources/12 = SubResource("TileSetScenesCollectionSource_3jf1l")
+sources/13 = SubResource("TileSetScenesCollectionSource_356ba")
+sources/14 = SubResource("TileSetScenesCollectionSource_i4lct")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rajel"]
+scenes/1/scene = ExtResource("13_3cx6b")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_raj38"]
+resource_name = "highlight_red"
+scenes/1/scene = ExtResource("15_acvyw")
+
+[sub_resource type="TileSet" id="TileSet_3so38"]
+tile_size = Vector2i(100, 100)
+sources/0 = SubResource("TileSetScenesCollectionSource_rajel")
+sources/1 = SubResource("TileSetScenesCollectionSource_raj38")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8e0uq"]
+resource_name = "indicator"
+scenes/1/scene = ExtResource("16_alh3a")
+
+[sub_resource type="TileSet" id="TileSet_i0vto"]
+tile_size = Vector2i(100, 100)
+sources/0 = SubResource("TileSetScenesCollectionSource_8e0uq")
+
+[node name="Game" type="Node2D" unique_id=1789388373]
+script = ExtResource("1_4q8tf")
+
+[node name="GameManager" type="Node2D" parent="." unique_id=1409472639]
+script = ExtResource("1_3so38")
+
+[node name="Background" type="TileMapLayer" parent="GameManager" unique_id=2029033724]
+tile_map_data = PackedByteArray("AAD9//r/AAAAAAAAAQD+//r/AAAAAAAAAQD///r/AAAAAAAAAQAAAPr/AAAAAAAAAQABAPr/AAAAAAAAAQACAPr/AAAAAAAAAQD9//v/AAAAAAAAAQD9//z/AAAAAAAAAQD9//3/AAAAAAAAAQD9//7/AAAAAAAAAQD9////AAAAAAAAAQD9/wAAAAAAAAAAAQD9/wEAAAAAAAAAAQD9/wIAAAAAAAAAAQD9/wUAAAAAAAAAAQD+/wUAAAAAAAAAAQD//wUAAAAAAAAAAQAAAAUAAAAAAAAAAQABAAUAAAAAAAAAAQACAAUAAAAAAAAAAQACAAIAAQAAAAAAAQACAAEAAAAAAAAAAQADAPr/AAAAAAAAAQADAPv/AAAAAAAAAQADAPz/AAAAAAAAAQADAP3/AAAAAAAAAQADAP7/AAAAAAAAAQADAP//AAAAAAAAAQADAAAAAAAAAAAAAQADAAIAAAAAAAAAAQADAAEAAAAAAAAAAQADAAUAAAAAAAAAAQD+/wEAAAAAAAAAAQD//wEAAAAAAAAAAQAAAAEAAAAAAAAAAQABAAEAAAAAAAAAAQABAAIAAQAAAAAAAQAAAAIAAQAAAAAAAQD//wIAAQAAAAAAAQD+/wIAAQAAAAAAAQAEAAUAAAAAAAAAAQAEAAQAAAAAAAAAAQAEAAMAAAAAAAAAAQAEAAIAAAAAAAAAAQAEAAEAAAAAAAAAAQAEAAAAAAAAAAAAAQAEAP//AAAAAAAAAQAEAP7/AAAAAAAAAQAEAP3/AAAAAAAAAQAEAPz/AAAAAAAAAQAEAPv/AAAAAAAAAQAEAPr/AAAAAAAAAQD8//r/AAAAAAAAAQD8//v/AAAAAAAAAQD8//z/AAAAAAAAAQD8//3/AAAAAAAAAQD8//7/AAAAAAAAAQD8/wAAAAAAAAAAAQD8////AAAAAAAAAQD8/wEAAAAAAAAAAQD8/wIAAAAAAAAAAQD8/wMAAAAAAAAAAQD8/wQAAAAAAAAAAQD8/wUAAAAAAAAAAQD8//n/AAAAAAAAAQD9//n/AAAAAAAAAQD+//n/AAAAAAAAAQD///n/AAAAAAAAAQAAAPn/AAAAAAAAAQABAPn/AAAAAAAAAQACAPn/AAAAAAAAAQADAPn/AAAAAAAAAQAEAPn/AAAAAAAAAQD+/wAAAAAAAAAAAQD//wAAAAAAAAAAAQAAAAAAAAAAAAAAAQABAAAAAAAAAAAAAQACAAAAAAAAAAAAAQD9/wMAAAAAAAAAAQD9/wQAAAAAAAAAAQD+/wQAAAAAAAAAAQD//wQAAAAAAAAAAQAAAAQAAAAAAAAAAQABAAQAAAAAAAAAAQACAAQAAAAAAAAAAQADAAQAAAAAAAAAAQADAAMAAAAAAAAAAQD+/wMAAQAAAAAAAQD//wMAAQAAAAAAAQAAAAMAAQAAAAAAAQABAAMAAQAAAAAAAQACAAMAAQAAAAAAAQA=")
+tile_set = SubResource("TileSet_cg2ps")
+
+[node name="CardLayer" type="TileMapLayer" parent="GameManager" unique_id=149777064]
+use_parent_material = true
+tile_set = SubResource("TileSet_rajel")
+
+[node name="Highlight" type="TileMapLayer" parent="GameManager" unique_id=495748860]
+tile_set = SubResource("TileSet_3so38")
+
+[node name="Indicator" type="TileMapLayer" parent="GameManager" unique_id=1385529821]
+tile_set = SubResource("TileSet_i0vto")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1714772714]
+position = Vector2(50, -50)
+
+[node name="Menus" type="Control" parent="." unique_id=1566803849]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -310.0
+offset_top = -690.0
+offset_right = -310.0
+offset_bottom = -690.0
+
+[node name="Hud" parent="Menus" unique_id=692524141 instance=ExtResource("21_rajel")]
+layout_mode = 0
+
+[node name="GameSummary" parent="Menus" unique_id=1758692692 instance=ExtResource("18_x3xnh")]
+visible = false
+layout_mode = 1
+offset_right = 720.0
+offset_bottom = 1280.0
+
+[node name="MainMenu" parent="Menus" unique_id=529914588 instance=ExtResource("19_8r6kd")]
+layout_mode = 1
+offset_right = 720.0
+offset_bottom = 1280.0
+
+[node name="SelectLevel" parent="Menus" unique_id=1854195407 instance=ExtResource("20_tfod6")]
+visible = false
+layout_mode = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1080.0
+offset_bottom = 1920.0
+
+[node name="Settings" parent="Menus" unique_id=1612364081 instance=ExtResource("22_vvhu1")]
+visible = false
+layout_mode = 1
+offset_right = 720.0
+offset_bottom = 1280.0
+
+[node name="Tutorial" type="Node" parent="." unique_id=402991590]
+
+[connection signal="click" from="GameManager" to="." method="_on_game_manager_click"]
+[connection signal="game_won" from="GameManager" to="." method="_on_game_manager_game_won"]
+[connection signal="level_exists" from="GameManager" to="." method="_on_game_manager_level_exists"]
+[connection signal="menu" from="Menus/Hud" to="." method="_on_hud_menu"]
+[connection signal="restart" from="Menus/Hud" to="." method="_on_hud_restart"]
+[connection signal="menu" from="Menus/GameSummary" to="." method="_on_game_summary_menu"]
+[connection signal="next_level" from="Menus/GameSummary" to="." method="_on_game_summary_next_level"]
+[connection signal="select_level" from="Menus/GameSummary" to="." method="_on_game_summary_select_level"]
+[connection signal="play_pressed" from="Menus/MainMenu" to="." method="_on_main_menu_play_pressed"]
+[connection signal="select_level_pressed" from="Menus/MainMenu" to="." method="_on_main_menu_select_level_pressed"]
+[connection signal="settings_pressed" from="Menus/MainMenu" to="." method="_on_main_menu_settings_pressed"]
+[connection signal="level_selected" from="Menus/SelectLevel" to="." method="_on_select_level_level_selected"]
+[connection signal="menu" from="Menus/SelectLevel" to="." method="_on_select_level_menu"]
+[connection signal="settings_changed" from="Menus/Settings" to="." method="_on_settings_settings_changed"]

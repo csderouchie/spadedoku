@@ -24,8 +24,10 @@ func _input(event: InputEvent) -> void:
 			process_select_click(tile_pos)
 		else:
 			click.emit()
-	elif event.is_action_released("Select"):
-		process_select_release(tile_pos)
+	# Pausing support for drag and drop because supporting both got buggy
+	#TODO: Add setting to choose selection style
+	#elif event.is_action_released("Select"):
+	#	process_select_release(tile_pos)
 		
 func process_select_click(tile_pos : Vector2i): # Card selection and movement logic
 	#print(tile_pos) # debug 
@@ -51,7 +53,7 @@ func process_select_click(tile_pos : Vector2i): # Card selection and movement lo
 	else:
 		selection = Vector2i(-10,-10)
 
-func process_select_release(tile_pos):
+func process_select_release(tile_pos): #currently not supported
 	var selected_card = get_card_at(selection)
 	if tile_pos in hand_coords or tile_pos in board_coords and tile_pos != selection:
 		if selection != Vector2i(-10,-10) and card_layer.get_cell_source_id(tile_pos) == -1 and selected_card.card_name == "K":
@@ -109,13 +111,31 @@ func place_card(tile_pos : Vector2i):
 	selection = Vector2i(-10,-10)
 
 func place_king(tile_pos : Vector2i):
-	if tile_pos in board_card_coords: #place on gray tile
+	if tile_pos in board_card_coords and king_tiles.has(str(selection)):
+		var selection_tile = selection
+		var replaced_card = card_layer.get_cell_source_id(tile_pos)
+		var return_card_selection = Vector2i(king_tiles[str(selection)])
+		background.set_cell(tile_pos, 1, Vector2i.ZERO, 1)
+		board_card_coords.erase(tile_pos)
+		king_tiles.erase(str(selection))
+		place_card(tile_pos)
+		await get_tree().create_timer(0.1).timeout
+		king_tiles[str(tile_pos)] = add_to_hand(replaced_card)
+		
+		tile_pos = selection_tile
+		selection = return_card_selection
+		await get_tree().create_timer(0.1).timeout
+		place_card(tile_pos) #place board card
+		background.set_cell(tile_pos, 3, Vector2i.ZERO, 1)
+		board_card_coords.append(tile_pos)
+		king_tiles.erase(str(tile_pos))
+		get_card_at(tile_pos).update_display()
+	elif tile_pos in board_card_coords: #place on gray tile
 		var replaced_card = card_layer.get_cell_source_id(tile_pos)
 		background.set_cell(tile_pos, 1, Vector2i.ZERO, 1)
 		board_card_coords.erase(tile_pos)
 		king_tiles.erase(str(selection))
 		place_card(tile_pos)
-		await get_tree().create_timer(0.01).timeout
 		king_tiles[str(tile_pos)] = add_to_hand(replaced_card)
 	elif king_tiles.has(str(selection)): #move gray tile back
 		var selection_tile = selection
@@ -126,7 +146,9 @@ func place_king(tile_pos : Vector2i):
 		background.set_cell(tile_pos, 3, Vector2i.ZERO, 1)
 		board_card_coords.append(tile_pos)
 		king_tiles.erase(str(tile_pos))
-		get_card_at(tile_pos).update_display()
+		var card_to_update = get_card_at(tile_pos)
+		if card_to_update != null:
+			card_to_update.update_display()
 	else:
 		place_card(tile_pos)
 
@@ -142,16 +164,19 @@ func check_king_replaced_tiles(tile_pos):
 			king_tiles[i] = tile_pos
 
 func get_level_data(level_num : int):
-	return Level.levels[str(level_num)]
+	return Level.levels.get(str(level_num))
 
+signal level_exists
 func load_level(level_num : int): # Load full level from its number
-	reset_board()
 	var level = get_level_data(level_num)
-	board_coords = []
-	load_board(level["board_tiles"])
-	load_hand(level["hand"])
-	load_board_cards(level["board_cards"])
-	place_indicator_tiles()
+	if level != null:
+		level_exists.emit()
+		reset_board()
+		board_coords = []
+		load_board(level["board_tiles"])
+		load_hand(level["hand"])
+		load_board_cards(level["board_cards"])
+		place_indicator_tiles()
 
 func load_board(board_tiles : Array):
 	for i in len(base_board_coords):

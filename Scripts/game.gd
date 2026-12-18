@@ -30,16 +30,19 @@ func _on_main_menu_select_level_pressed() -> void:
 	select_level.set_buttons()
 	
 func _on_select_level_level_selected(num) -> void:
-	select_level.visible = false
 	load_level(num)
 
 func load_level(num : int):
 	current_level = num
-	hud.reset_timers()
 	game_manager.load_level(num)
+
+func _on_game_manager_level_exists() -> void:
+	select_level.visible = false
+	hud.reset_timers()
 	hud.start_timer()
-	hud.set_level_label(num)
-	load_tutorial(num)
+	hud.set_level_label(current_level)
+	load_tutorial(current_level)
+
 
 func load_tutorial(level_num : int):
 	var tutorial_scene

@@ -212,6 +212,7 @@ offset_bottom = 1280.0
 
 [connection signal="click" from="GameManager" to="." method="_on_game_manager_click"]
 [connection signal="game_won" from="GameManager" to="." method="_on_game_manager_game_won"]
+[connection signal="level_exists" from="GameManager" to="." method="_on_game_manager_level_exists"]
 [connection signal="menu" from="Menus/Hud" to="." method="_on_hud_menu"]
 [connection signal="restart" from="Menus/Hud" to="." method="_on_hud_restart"]
 [connection signal="menu" from="Menus/GameSummary" to="." method="_on_game_summary_menu"]
